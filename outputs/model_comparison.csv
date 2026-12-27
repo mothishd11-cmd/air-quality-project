@@ -1,0 +1,5 @@
+,MAE,RMSE,R2
+Persistence (yesterday),37.94,86.31,0.706
+Random Forest,32.13,68.16,0.817
+XGBoost,32.23,69.65,0.809
+XGBoost (no AQI lags),34.52,67.38,0.821
