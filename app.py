@@ -3,6 +3,11 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+def read_text(path):
+    raw = open(path, "rb").read()
+    if raw[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        return raw.decode("utf-16")
+    return raw.decode("utf-8", errors="replace")
 st.set_page_config(page_title="Air Quality Intelligence", layout="wide")
 
 @st.cache_data
@@ -103,7 +108,7 @@ with tab2:
 
     st.markdown("**Overall statistical result (all cities):**")
     if os.path.exists("outputs/festival_results.txt"):
-        st.code(open("outputs/festival_results.txt").read())
+        st.code(read_text("outputs/festival_results.txt"))
     if os.path.exists("outputs/07_diwali_heatmap.png"):
         st.image("outputs/07_diwali_heatmap.png", use_container_width=True)
     st.caption("Diwali varum season la pollution already eruga aarambikkum, "
