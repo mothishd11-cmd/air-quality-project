@@ -70,20 +70,20 @@ with tab1:
         monthly["Date"] = monthly["Date"].dt.to_timestamp()
         st.plotly_chart(px.line(monthly, x="Date", y="AQI",
                                 title=f"Monthly average AQI: {city}"),
-                        use_container_width=True)
+                        width="stretch")
 
         col_a, col_b = st.columns(2)
         seas = cdf.groupby(cdf["Date"].dt.month)["AQI"].mean().reset_index()
         seas.columns = ["Month", "AQI"]
         col_a.plotly_chart(px.bar(seas, x="Month", y="AQI",
                                   title="Seasonality (average AQI by month)"),
-                           use_container_width=True)
+                           width="stretch")
 
         city_avg = (df.groupby("City")["AQI"].mean()
                       .sort_values(ascending=False).reset_index())
         col_b.plotly_chart(px.bar(city_avg, x="City", y="AQI",
                                   title="Average AQI: all cities"),
-                           use_container_width=True)
+                           width="stretch")
 
 # ---------------- Tab 2: Festival impact ----------------
 with tab2:
@@ -104,13 +104,13 @@ with tab2:
                       title=f"Average PM2.5 around Diwali: {city}",
                       labels={"offset": "Days from Diwali"})
         fig.add_vline(x=0, line_dash="dash")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     st.markdown("**Overall statistical result (all cities):**")
     if os.path.exists("outputs/festival_results.txt"):
         st.code(read_text("outputs/festival_results.txt"))
     if os.path.exists("outputs/07_diwali_heatmap.png"):
-        st.image("outputs/07_diwali_heatmap.png", use_container_width=True)
+        st.image("outputs/07_diwali_heatmap.png", width="stretch")
     st.caption("Diwali varum season la pollution already eruga aarambikkum, "
                "adhunaala idhu association, direct cause nu sollamudiyaadhu. "
                "Dataset 2020 mid la mudiyudhu, so Diwali 2020 cover aagala.")
@@ -120,9 +120,9 @@ with tab3:
     st.subheader("Model comparison (next-day AQI)")
     if os.path.exists("outputs/model_comparison.csv"):
         st.dataframe(pd.read_csv("outputs/model_comparison.csv", index_col=0),
-                     use_container_width=True)
+                     width="stretch")
     if os.path.exists("outputs/08_actual_vs_predicted.png"):
-        st.image("outputs/08_actual_vs_predicted.png", use_container_width=True)
+        st.image("outputs/08_actual_vs_predicted.png", width="stretch")
     st.caption("Time-based split: train till 2018, test 2019-2020. "
                "Baseline: nethu AQI = innaiku AQI.")
 
@@ -138,7 +138,7 @@ with tab4:
     for f, cap in items:
         p = os.path.join("outputs", f)
         if os.path.exists(p):
-            st.image(p, caption=cap, use_container_width=True)
+            st.image(p, caption=cap, width="stretch")
     st.caption("SHAP model attribution kaattum, real-world cause illa.")
 
 # ---------------- Tab 5: Health advice ----------------
